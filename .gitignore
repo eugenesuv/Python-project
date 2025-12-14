@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+.nuxt/
+.cache/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs
+.cursor/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+# But keep .env.example for documentation
+!.env.example
+
+# API keys and secrets
+*_key.txt
+*_keys.txt
+secrets/
+*.secret
+
+# Uploads
+uploads/
+backend/uploads/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+
+# Test files with keys
+test_api_key.ps1
+test_api_key.py
+start_backend_with_keys.bat
+
+# Coverage reports
+htmlcov/
+.coverage
+*.cover
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Docker
+*.pid
+*.seed
+*.pid.lock
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Temporary
+tmp/
+temp/
+*.tmp
+

@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Установка системных зависимостей (опционально)
+# psycopg2-binary не требует компиляции, но некоторые пакеты могут потребовать gcc
+# Если возникают проблемы с сетью, можно пропустить эту часть
+# и использовать Dockerfile.alternative
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    gcc \
+    || (echo "Warning: Could not install gcc, some packages may fail to compile" && true) && \
+    rm -rf /var/lib/apt/lists/* || true
+
+# Копирование requirements и установка зависимостей
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копирование кода приложения
+COPY . .
+
+# Установка Playwright браузеров (если нужен скрапинг)
+# RUN playwright install chromium
+# RUN playwright install-deps chromium
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
